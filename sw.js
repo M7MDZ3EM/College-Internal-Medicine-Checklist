@@ -6,7 +6,7 @@ const HOSTS = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 const SCOPE = self.registration.scope;
 const INDEX = new URL('index.html', SCOPE).href;
 const FILES = ['styles.css', 'firebase.js', 'data-im.js', 'data-pd.js', 'data-bb.js', 'state.js', 'list-views.js',
-  'core.js', 'planner.js', 'ui.js', 'tools.js', 'nav.js', 'settings-tips.js', 'init.js'].map(f => new URL(f, SCOPE).href);
+  'core.js', 'planner.js', 'ui.js', 'tools.js', 'practice.js', 'nav.js', 'settings-tips.js', 'init.js'].map(f => new URL(f, SCOPE).href);
 const PRE = [INDEX, ...FILES,
   'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js',
   'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js',
