@@ -59,8 +59,6 @@ let _qs=null,_qw='pd',_qm='g',_qq=null,_qqG='';
 .qbmh{font:inherit;font-size:.62rem;background:transparent;border:0;color:inherit;opacity:.55;text-decoration:underline;cursor:pointer;padding:4px 8px;min-height:26px}
 @media (min-width:600px){.qbmb{flex-direction:row;text-align:left;gap:10px;padding:0 6px}.qbm{text-align:left}.qbmb span{font-size:.72rem}.qbmb b{font-size:.9rem}}
 
-.dtag.qtag{white-space:nowrap}.qfs{display:none}
-@media (max-width:420px){.qfl{display:none}.qfs{display:inline}}
 .rings{align-items:start}
 #qbq input:focus,#qbq input:focus-visible{outline:none;border-color:#c9895e;box-shadow:0 0 0 1px #c9895e}
 `;document.head.appendChild(s)})();
@@ -69,7 +67,7 @@ const qbPct=(c,n)=>n?Math.round(c/n*100):null;
 /* weakest first; a group needs at least 5 questions done before it counts as weak (sorted and flagged) */
 function qbRows(w){const R=qbGroups(w).map((g,i)=>{const s=qbStat(g);return{g,s,i,rev:qbRev(g),pc:qbPct(s.c,s.n),ok:s.n>=5}});
  return R.sort((a,b)=>(b.ok-a.ok)||(a.ok&&b.ok?(a.pc-b.pc)||a.i-b.i:(b.s.n>0)-(a.s.n>0)||a.i-b.i))}
-function qbChip(k){const g=QBMAP[k];if(!g)return'';const s=qbStat(g);return `<button class="dtag qtag" onclick="qbQuick('${g.id}')" title="Mini-OSCE · ${escH(g.n)}. Tap to log a session"><span class="qfl">Mini-OSCE · </span><span class="qfs">Q </span>${s.n}/${s.tot}</button>`}
+function qbChip(k){const g=QBMAP[k];if(!g)return'';return `<button class="dtag" onclick="qbQuick('${g.id}')" title="Mini-OSCE · ${escH(g.n)}. Tap to log a session">Mini-OSCE</button>`}
 function qbTagW(k){const c=qbChip(k);return c?'<span class="tags">'+c+'</span>':''}
 
 /* ---------- the practice screen ---------- */
