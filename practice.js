@@ -12,6 +12,11 @@ const QBG_IM=[
 QBG_IM.forEach(g=>{g.w='im';g.keys=[];g.topics.forEach(nm=>{let f='';DATA.forEach(s=>s.topics.forEach((t,i)=>{if(!f&&t[0]===nm)f='im:'+s.key+'-'+i}));if(f&&!QBMAP[f]){g.keys.push(f);QBMAP[f]=g}else console.warn('qbank map (IM): topic missing or already mapped:',nm)});if(QBGK[g.id])console.warn('qbank map: duplicate group id',g.id);else QBGK[g.id]=g});
 const QBALL=()=>QBG.concat(QBG_IM),qbGroups=w=>QBALL().filter(g=>g.w===w&&g.keys.length);
 const qbHidden=()=>{try{return localStorage.getItem('qb_hide')==='1'}catch(e){return false}};
+/* Mini-OSCE-only filter for the topic lists (kept in memory only; nothing is saved) */
+let QBF={pd:false,im:false};
+function qbTopicN(w){return Object.keys(QBMAP).filter(k=>k.startsWith(w+':')).length}
+function qbFilt(w){return !!QBF[w]&&qbTopicN(w)>0}
+function qbFiltTog(w){QBF[w]=!QBF[w];if(w==='pd')renderPD();else{renderAll();fillJump(w)}}
 let _qs=null,_qw='pd',_qm='g',_qq=null,_qqG='';
 
 (function(){const s=document.createElement('style');s.textContent=`

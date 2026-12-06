@@ -17,6 +17,7 @@ function renderAll(){
       const id = `${sys.key}-${i}`;
       const st = getTopicState(id);
       if(!isOff('im:'+id)){ if(st.done) totalDone++; totalCount++; }
+      if(window.qbFilt&&qbFilt('im')&&!QBMAP['im:'+id]) return '';
       const pillClass = t[1] === "Seminar" ? "pill seminar" : "pill";
       return `
         <tr data-tk="im:${id}" class="${st.done?'done':''} ${isOff('im:'+id)?'sp':''}">
@@ -29,6 +30,7 @@ function renderAll(){
           <td class="c-rate"><div class="rating">${ratingButtons(id, st.rating||0)}</div></td>
         </tr>`;
     }).join("");
+    if(window.qbFilt&&qbFilt('im')&&!rows) return;
 
     const act = sys.topics.map((t,i)=>i).filter(i=>!isOff('im:'+sys.key+'-'+i));
     const doneInSys = act.filter(i=>getTopicState(`${sys.key}-${i}`).done).length;
@@ -77,7 +79,7 @@ function renderPD(){const _sl=[...document.querySelectorAll('#pdSystems .jump')]
       const id = `${sys.key}-${i}`;
       const st = getTopicState(id);
       if(!isOff('pd:'+id)){ if(st.done) totalDone++; totalCount++; }
-      if((PDF.length&&!PDF.includes(docOf(t,id)))||!inY(t,PDY)) return '';
+      if((PDF.length&&!PDF.includes(docOf(t,id)))||!inY(t,PDY)||(window.qbFilt&&qbFilt('pd')&&!QBMAP['pd:'+id])) return '';
       const pillClass = t[1] === "Seminar" ? "pill seminar" : "pill";
       return `
         <tr data-tk="pd:${id}" class="${st.done?'done':''} ${isOff('pd:'+id)?'sp':''}">
@@ -90,7 +92,7 @@ function renderPD(){const _sl=[...document.querySelectorAll('#pdSystems .jump')]
           <td class="c-rate"><div class="rating">${ratingButtons(id, st.rating||0)}</div></td>
         </tr>`;
     }).join("");
-    if((PDF.length||PDY)&&!rows) return;
+    if((PDF.length||PDY||(window.qbFilt&&qbFilt('pd')))&&!rows) return;
 
     const act = sys.topics.map((t,i)=>i).filter(i=>!isOff('pd:'+sys.key+'-'+i));
     const doneInSys = act.filter(i=>getTopicState(`${sys.key}-${i}`).done).length;
@@ -130,7 +132,7 @@ function renderPD(){const _sl=[...document.querySelectorAll('#pdSystems .jump')]
   document.getElementById("pdBar").style.width = `${pdPct}%`;
   document.querySelectorAll('#pdSystems .jump').forEach((e,i)=>{e.scrollLeft=_sl[i]||0});
 }
-function pdChips(){const L=window._dl=docList(),n=d=>PDATA.reduce((a,x)=>a+x.topics.filter((t,i)=>docOf(t,x.key+'-'+i)===d).length,0),c=(on,js,txt)=>`<button class="jt${on?' sel':''}" aria-pressed="${!!on}" onclick="${js}">${txt}</button>`;return '<div class="jump" style="margin:0 0 6px">'+[['','All years',''],['56','5th·6th year','56'],['6only','6th year only','6']].map(([v,l,y])=>c(PDY===v,`pdYear('${v}')`,`${l} · ${PDATA.reduce((a,x)=>a+x.topics.filter(t=>!y||(t[3]||'56')===y).length,0)}`)).join('')+'</div><div class="jump" style="margin:0 0 12px">'+c(!PDF.length,'pdDoc(-1)','All doctors')+L.map((d,i)=>c(PDF.includes(d),`pdDoc(${i})`,`${d==='Unknown'?'Unknown':'Dr. '+escH(normDoc(d))} · ${n(d)}`)).join('')+'<button class="jt" onclick="pdEditDocs(event)">✎ Edit doctors</button></div>'}
+function pdChips(){const L=window._dl=docList(),n=d=>PDATA.reduce((a,x)=>a+x.topics.filter((t,i)=>docOf(t,x.key+'-'+i)===d).length,0),c=(on,js,txt)=>`<button class="jt${on?' sel':''}" aria-pressed="${!!on}" onclick="${js}">${txt}</button>`;return '<div class="jump" style="margin:0 0 6px">'+(window.qbFilt?c(!!QBF.pd,"qbFiltTog('pd')",'Mini-OSCE · '+qbTopicN('pd')):'')+[['','All years',''],['56','5th·6th year','56'],['6only','6th year only','6']].map(([v,l,y])=>c(PDY===v,`pdYear('${v}')`,`${l} · ${PDATA.reduce((a,x)=>a+x.topics.filter(t=>!y||(t[3]||'56')===y).length,0)}`)).join('')+'</div><div class="jump" style="margin:0 0 12px">'+c(!PDF.length,'pdDoc(-1)','All doctors')+L.map((d,i)=>c(PDF.includes(d),`pdDoc(${i})`,`${d==='Unknown'?'Unknown':'Dr. '+escH(normDoc(d))} · ${n(d)}`)).join('')+'<button class="jt" onclick="pdEditDocs(event)">✎ Edit doctors</button></div>'}
 function pdYear(y){PDY=PDY===y?'':y;renderPD()}
 function pdDoc(i){const d=(window._dl||[])[i];PDF=i<0||!d?[]:PDF.includes(d)?PDF.filter(x=>x!==d):[...PDF,d];renderPD()}
 function pdSetDoc(ev,k,anc){ev.stopPropagation();const L=docList().filter(d=>d!=='Unknown');menuAt(anc||ev.currentTarget,'<div style="max-height:50vh;overflow:auto">'+L.map((d,i)=>`<button class="mi" onclick="pdApply('${k}',window._dl2[${i}])">${escH(d)}</button>`).join('')+'<button class="mi" onclick="pdNew(\''+k+'\')">New name…</button><button class="mi" onclick="pdApply(\''+k+'\',\'\')">Clear (Unknown)</button></div>');window._dl2=L;document.getElementById('rmenu').classList.add('solid')}
